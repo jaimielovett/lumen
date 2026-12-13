@@ -345,8 +345,8 @@ mod tests {
         assert_eq!(t.iter().filter(|t| t.w).map(|t| t.t.as_str()).collect::<Vec<_>>(), ["我", "有", "个", "iPhone", "手机", "很", "好"]);
         assert_eq!(t.iter().map(|t| t.t.as_str()).collect::<String>(), "我有3个iPhone手机，很好。");
         assert!(t.windows(2).all(|w| w[0].e == w[1].s));
-        // le japonais reste découpé caractère par caractère
-        assert_eq!(tokenize("学生", "ja").iter().filter(|t| t.w).count(), 2);
+        // le japonais garde son propre découpage (TinySegmenter), pas celui de jieba
+        assert_eq!(tokenize("学生", "ja").iter().filter(|t| t.w).count(), 1);
     }
 
     #[test]
