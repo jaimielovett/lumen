@@ -21,7 +21,7 @@ use sha2::{Digest, Sha256};
 use crate::models::{self, ModelInfo};
 
 /// Les langues de Lumen portent le même code chez Supertonic.
-use crate::text::TTS_LANGS;
+use crate::text::VOICE_LANGS;
 
 const GOOGLE_TTS_URL: &str = "https://texttospeech.googleapis.com/v1/text:synthesize";
 const GOOGLE_TTS_VOICE: &str = "fil-ph-Neural2-A";
@@ -159,7 +159,7 @@ async fn run_engine(data_dir: &Path, m: &ModelInfo, lang: &str, text: &str, voic
 
 /// Prononce `text` et renvoie le chemin du fichier WAV (déjà en cache, ou créé).
 pub async fn say(data_dir: &Path, m: &ModelInfo, lang: &str, text: &str, voice: &str) -> Result<PathBuf> {
-    if !TTS_LANGS.contains(&lang) {
+    if !VOICE_LANGS.contains(&lang) {
         return Err(anyhow!(crate::i18n::t("Cette langue n'a pas encore de voix naturelle.", "This language has no natural voice yet.")));
     }
     let dest = cached_path(data_dir, m, lang, text, voice);
@@ -340,7 +340,7 @@ pub async fn lesson_audio(
 ) -> Result<LessonAudio> {
     use futures_util::StreamExt;
     use std::sync::atomic::Ordering;
-    if !TTS_LANGS.contains(&lang) {
+    if !VOICE_LANGS.contains(&lang) {
         return Err(anyhow!(crate::i18n::t("Cette langue n'a pas encore de voix naturelle.", "This language has no natural voice yet.")));
     }
     let chunks = chunks_of(text, lang);

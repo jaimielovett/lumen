@@ -1,7 +1,7 @@
 export type LangCode =
   | "en" | "es" | "it" | "de" | "pt" | "ru"
   | "fr" | "nl" | "sv" | "da" | "fi" | "et" | "lv" | "lt" | "pl" | "cs" | "sk" | "sl" | "hr" | "hu" | "ro"
-  | "bg" | "uk" | "el" | "tr" | "ar" | "hi" | "id" | "vi" | "ko" | "ja" | "tl";
+  | "bg" | "uk" | "el" | "tr" | "ar" | "hi" | "id" | "vi" | "ko" | "ja" | "zh" | "tl";
 
 export interface Token {
   /** texte tel qu'il apparaît */
@@ -255,8 +255,8 @@ export interface GpuInfo {
 
 export interface ModelRow {
   id: string;
-  /** asr : Whisper (transcription et minutage des mots) ; asrtext : Qwen3-ASR ou Parakeet (texte plus juste) */
-  kind: "llm" | "asr" | "asrtext" | "tts";
+  /** asr : Whisper (transcription et minutage des mots) ; asrtext : Qwen3-ASR ou Parakeet (texte plus juste) ; speakers : qui parle (une réplique par paragraphe) */
+  kind: "llm" | "asr" | "asrtext" | "speakers" | "tts";
   name: string;
   detail: string;
   size: number;

@@ -30,12 +30,19 @@ const PREPARE_MAX_WORDS = 12;
 const pending = new Map<string, Promise<string>>();
 let player: HTMLAudioElement | null = null;
 
-/** Une voix naturelle est disponible pour cette langue. */
+/** Langues que la voix naturelle ne parle pas (miroir de `text::VOICE_LANGS`) : la voix du système les dit. */
+const NO_NATURAL_VOICE = new Set(["zh"]);
+
+/** La voix naturelle parle cette langue. */
+export function naturalVoiceSpeaks(lang: string): boolean {
+  return !NO_NATURAL_VOICE.has(lang);
+}
+
+/** La voix naturelle est installée et utilisable (pour cette langue). */
 export function naturalVoiceReady(lang?: string): boolean {
-  const settings = useApp.getState().settings;
-  const google = lang === "tl" && !!settings.google_tts_key?.trim();
-  const local = lang !== "tl" && useApp.getState().models.some((m) => m.kind === "tts" && m.installed);
-  return isTauri && (google || local);
+  // le tagalog passe par Google Cloud, avec la clé de l'apprenant
+  if (lang === "tl") return isTauri && !!useApp.getState().settings.google_tts_key?.trim();
+  return isTauri && (!lang || naturalVoiceSpeaks(lang)) && useApp.getState().models.some((m) => m.kind === "tts" && m.installed);
 }
 
 function keyOf(lang: LangCode, text: string): string {
