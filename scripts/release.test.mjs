@@ -8,10 +8,10 @@ import { fileURLToPath } from "node:url";
 
 const script = fileURLToPath(new URL("release.mjs", import.meta.url));
 
-// Identité de mise à jour du fork, publiée avec la version 1.1.0.
+// Identité de mise à jour du fork, remplacée par une nouvelle clé en décembre 2026.
 // Une fusion amont ne doit changer ni le dépôt consulté ni la clé de confiance.
 const forkFeed = "https://github.com/jaimielovett/lumen/releases/latest/download/latest.json";
-const forkPublicKey = "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IEU1MTkxRDQ2NjUwQjVCQzQKUldURVd3dGxSaDBaNVJ4Z1hFQ0diYnAzREc3Zlh2Qjh4TUlnQi8vSVlSclA0ZjVVWVAwRWhMdG4K";
+const forkPublicKey = "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IDJBQzJFNTk0MUZGRTY4Q0QKUldUTmFQNGZsT1hDS2sxTEh5cFJrVEc1UlBHZmw4Y0d3ejFmZEhjb2ZycFUrUWZHM0gzdHZZYncK";
 
 test("production and platform configurations preserve the fork's update feed and signing identity", () => {
   const configDir = fileURLToPath(new URL("../src-tauri/", import.meta.url));

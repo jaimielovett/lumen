@@ -2,7 +2,8 @@
   "_lisezmoi": "Nouveautés montrées après chaque mise à jour (components/News.tsx) et notes de publication. Ajouter ce qui change sous la version \"next\" au fil du travail ; « Publier une version » lui donne son numéro et sa date. Icônes : noms de components/Icon.tsx. Actions : \"tour\" (visite guidée), \"guide\", \"settings:<page>\" (profile, general, langs, reading, voice, discover, podcasts, ai, videos, backup, storage, lingq, about), \"import:<onglet>\" (text, link, file, media, podcast), \"view:<vue>\" (library, discover, playlists, chat, vocab, notes, progress).",
   "releases": [
     {
-      "version": "next",
+      "version": "1.4.0",
+      "date": "2026-12-20",
       "title": { "fr": "Le chinois, et des conversations qui se lisent", "en": "Chinese, and conversations you can read" },
       "items": [
         {
