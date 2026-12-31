@@ -24,14 +24,7 @@
         "hiddenTitle": true,
         "trafficLightPosition": {
           "x": 20,
-          "y": 24
-        },
-        "transparent": true,
-        "windowEffects": {
-          "effects": [
-            "sidebar"
-          ],
-          "state": "followsWindowActiveState"
+          "y": 28
         },
         "dragDropEnabled": true,
         "acceptFirstMouse": true

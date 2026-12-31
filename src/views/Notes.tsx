@@ -3,12 +3,12 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { Icon } from "../components/Icon";
 import { useCompact } from "../components/MobileNav";
 import { frenchSpaces } from "../components/Markdown";
-import { Orb } from "../components/ui";
+import { Mark } from "../components/ui";
 import { api, errorText } from "../lib/api";
 import { confirmAsk } from "../lib/dialogs";
 import { count, locale, t } from "../lib/i18n";
 import { langInfo } from "../lib/langs";
-import { useApp } from "../lib/store";
+import { useApp, useLang } from "../lib/store";
 import type { Note } from "../lib/types";
 
 /** Pause d'écriture avant l'enregistrement d'une note. */
@@ -44,7 +44,7 @@ const words = (s: string) => (s.trim() ? s.trim().split(/\s+/).length : 0);
  * écrivant ; une note laissée vide disparaît en la quittant.
  */
 export function Notes() {
-  const lang = useApp((s) => s.lang)();
+  const lang = useLang();
   const toast = useApp((s) => s.toast);
   const [notes, setNotes] = useState<Note[] | null>(null);
   const [openId, setOpenId] = useState<number | null>(null);
@@ -167,19 +167,10 @@ export function Notes() {
           <div className="chat-side-head">
             <h1>{t("Notes", "Notes")}</h1>
             <button className="icon-btn" onClick={() => void create()} aria-label={t("Nouvelle note", "New note")} title={t("Nouvelle note", "New note")}>
-              <Icon name="edit" size={17} />
+              <Icon name="plus" size={18} />
             </button>
           </div>
-          <p className="chat-side-sub">{t(`Votre carnet de ${li.name.toLowerCase()}`, `Your ${li.name} notebook`)}</p>
           <div className="chat-list">
-            <button className="chat-item new" onClick={() => void create()}>
-              <span className="chat-item-icon">
-                <Icon name="plus" size={14} stroke={2} />
-              </span>
-              <span className="chat-item-text">
-                <strong>{t("Nouvelle note", "New note")}</strong>
-              </span>
-            </button>
             <AnimatePresence initial={false}>
               {(notes ?? []).map((note) => {
                 const on = note.id === openId;
@@ -187,10 +178,7 @@ export function Notes() {
                 return (
                   <motion.div key={note.id} layout="position" initial={{ opacity: 0, y: -4 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, height: 0 }} className="chat-item-row">
                     <button className={`chat-item ${on ? "on" : ""}`} onClick={() => void select(note)}>
-                      {on && <motion.span layoutId="notes-pill" className="chat-pill" transition={{ type: "spring", stiffness: 500, damping: 40 }} />}
-                      <span className="chat-item-icon">
-                        <Icon name="note" size={14} />
-                      </span>
+                      {on && <motion.span layoutId="notes-pill" className="chat-pill" transition={{ duration: 0.34, ease: [0.22, 1, 0.36, 1] }} />}
                       <span className="chat-item-text" dir="auto">
                         <strong>{frenchSpaces(noteName(shown))}</strong>
                         <small>{noteSnippet(shown) || t("Rien d'autre pour l'instant", "Nothing else yet")}</small>
@@ -241,7 +229,7 @@ export function Notes() {
 
           <AnimatePresence mode="wait" initial={false}>
             {open ? (
-              <motion.div key={open.id} className="notes-page" initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: 0.22, ease: [0.2, 0.8, 0.2, 1] }}>
+              <motion.div key={open.id} className="notes-page" initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}>
                 <textarea
                   ref={body}
                   autoFocus={fresh === open.id}
@@ -260,10 +248,8 @@ export function Notes() {
               </motion.div>
             ) : (
               notes && (
-                <motion.div key="welcome" className="chat-welcome notes-welcome" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, transition: { duration: 0.12 } }} transition={{ duration: 0.4, ease: [0.2, 0.8, 0.2, 1] }}>
-                  <div className="chat-dawn" aria-hidden="true">
-                    <Orb size={compact ? 30 : 42} />
-                  </div>
+                <motion.div key="welcome" className="chat-welcome notes-welcome" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, transition: { duration: 0.12 } }} transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}>
+                  <Mark size={compact ? 30 : 42} />
                   <h2>{frenchSpaces(notes.length ? t("Choisissez une note", "Pick a note") : t(`Votre carnet de ${li.name.toLowerCase()}`, `Your ${li.name} notebook`))}</h2>
                   <p>
                     {t(
@@ -271,7 +257,7 @@ export function Notes() {
                       "What's worth keeping: a grammar rule, a phrase you heard, the words that won't stick. Each language has its own notebook, backed up with your progress.",
                     )}
                   </p>
-                  <button className="btn primary glow" onClick={() => void create()}>
+                  <button className="btn primary" onClick={() => void create()}>
                     <Icon name="edit" size={15} /> {t("Écrire une note", "Write a note")}
                   </button>
                 </motion.div>
